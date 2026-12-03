@@ -3,6 +3,14 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// When hosted (Render, Azure, Docker...) the platform provides the port in PORT.
+// Locally the app keeps using http://localhost:8130 from appsettings.json.
+var hostedPort = Environment.GetEnvironmentVariable("PORT");
+if (!string.IsNullOrWhiteSpace(hostedPort))
+{
+    builder.WebHost.UseUrls($"http://0.0.0.0:{hostedPort}");
+}
+
 builder.Services.AddRazorPages();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")

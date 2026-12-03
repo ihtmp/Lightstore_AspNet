@@ -1,0 +1,519 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Light | Gaming Consoles, Custom PCs &amp; Gear</title>
+  <meta name="description" content="Light is an online store for PlayStation, Nintendo, Steam Deck, custom gaming PCs and pro gear. Compare specs, read plain-English buying guides and get fast delivery across Saudi Arabia.">
+  <meta name="author" content="Light Store">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- External style sheet (shared master layout) -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== MASTER HEADER / MENU ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Light — home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.4 1.5 4 13.9h6.2L9 22.5l9.4-12.4h-6.3l1.3-8.6Z" fill="#06080f"/></svg>
+        </span>
+        <span class="brand-text">LIGHT<span class="brand-dot">.</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="primaryNav" aria-label="Main menu">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="index.html" aria-current="page">Home</a></li>
+          <li class="has-menu" id="shopMenu">
+            <a class="nav-link" href="products.html">Shop <span class="caret" aria-hidden="true">▾</span></a>
+            <ul class="dropdown">
+              <li><a href="products.html#consoles">Consoles</a></li>
+              <li><a href="products.html#pc-hardware">PC hardware</a></li>
+              <li><a href="products.html#gear">Gear &amp; accessories</a></li>
+              <li><a href="products.html#compare">Compare specs</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="about.html">About us</a></li>
+          <li><a class="nav-link" href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart" aria-haspopup="dialog" aria-controls="cartDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.3 11.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 7H6"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <a class="btn btn-ghost" href="login.html">Log in</a>
+        <a class="btn btn-primary" href="signup.html">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Power up your setup with <span class="text-gradient">Light</span></h1>
+          <p class="lead">
+            Light is an online store built for players in Saudi Arabia. We sell consoles, custom
+            gaming PCs and pro gear — and we explain every spec in plain English so you buy the
+            right device once, not three times.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="products.html">Shop the store <span aria-hidden="true">→</span></a>
+            <!-- Internal linking: goes to a section on this same page -->
+            <a class="btn btn-outline btn-lg" href="#why">Why Light?</a>
+          </div>
+          <div class="hero-meta">
+            <div><strong>9</strong><span>curated products</span></div>
+            <div><strong>48h</strong><span>delivery in KSA</span></div>
+            <div><strong>2y</strong><span>official warranty</span></div>
+          </div>
+        </div>
+
+        <!-- Requirement: image + image mapping to the About us page -->
+        <figure class="map-card">
+          <span class="float-badge">Image map</span>
+          <div class="map-card-media">
+            <img src="assets/img/banner.png" width="480" height="300"
+                 alt="Light store banner showing a custom gaming PC, a Steam Deck and a Nintendo Switch"
+                 usemap="#lightMap">
+            <map name="lightMap" id="lightMap">
+              <area shape="rect" coords="0,0,240,300" href="about.html" alt="Learn about Light">
+              <area shape="rect" coords="240,0,480,300" href="products.html" alt="Shop Light products">
+            </map>
+          </div>
+          <figcaption><b>Click the left half</b> to meet the team, the right half to browse the catalog.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== BRANDS ===================== -->
+    <div class="section-tight">
+      <div class="container" style="display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center">
+        <span class="pill">PlayStation</span>
+        <span class="pill">Nintendo</span>
+        <span class="pill">Steam</span>
+        <span class="pill">Logitech G</span>
+        <span class="pill">AMD</span>
+        <span class="pill">NVIDIA</span>
+      </div>
+    </div>
+
+    <!-- ===================== WHY LIGHT ===================== -->
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The problem we solve</p>
+            <h2 id="why-title">Buying hardware should not feel like an exam</h2>
+          </div>
+          <p>
+            Most Saudi shoppers compare three marketplaces, five YouTube videos and a dozen
+            comments before buying a console — and still end up with the wrong model.
+          </p>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card reveal">
+            <div class="icon-box" aria-hidden="true">◎</div>
+            <h3>One honest catalog</h3>
+            <p>Every product page lists the real differences: resolution, storage, region,
+               warranty and who the device is actually for.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon-box" aria-hidden="true">⚡</div>
+            <h3>Spec-first buying guides</h3>
+            <p>Side-by-side comparison tables turn jargon into a simple “pick this if…” decision
+               in less than two minutes.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon-box" aria-hidden="true">✓</div>
+            <h3>Local warranty &amp; delivery</h3>
+            <p>Official KSA warranties, 48-hour delivery, and 14-day returns on every item we
+               ship — no grey imports.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FEATURED PRODUCTS ===================== -->
+    <section class="section" id="featured" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">This week</p>
+            <h2 id="featured-title">Featured hardware</h2>
+          </div>
+          <a class="btn btn-ghost" href="products.html#catalog">View all products <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card" data-price="3299">
+            <div class="product-media">
+              <span class="badge badge-new">New</span>
+              <img src="assets/img/ps5-pro.webp" alt="PlayStation 5 Pro console with a DualSense controller" loading="lazy">
+            </div>
+            <div class="product-body">
+              <p class="product-cat">Console</p>
+              <h3 class="product-title">PlayStation 5 Pro</h3>
+              <p class="product-desc">2TB SSD, AI upscaling and 4K/120 support for the biggest exclusives.</p>
+              <div class="product-foot">
+                <span class="price">3,299 <small>SAR</small></span>
+                <button class="btn btn-add" type="button" data-add-to-cart="PlayStation 5 Pro">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-price="1899">
+            <div class="product-media">
+              <span class="badge badge-hot">Hot</span>
+              <img src="assets/img/switch-2.jpg" alt="Nintendo Switch 2 console with Joy-Con 2 controllers" loading="lazy">
+            </div>
+            <div class="product-body">
+              <p class="product-cat">Console</p>
+              <h3 class="product-title">Nintendo Switch 2</h3>
+              <p class="product-desc">The hybrid everyone asked for: 1080p handheld, 4K on your TV.</p>
+              <div class="product-foot">
+                <span class="price">1,899 <small>SAR</small></span>
+                <button class="btn btn-add" type="button" data-add-to-cart="Nintendo Switch 2">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-price="5499">
+            <div class="product-media">
+              <span class="badge">Custom</span>
+              <img src="assets/img/gaming-pc.jpg" alt="Light Forge gaming PC with purple RGB lighting and a glass side panel" loading="lazy">
+            </div>
+            <div class="product-body">
+              <p class="product-cat">PC hardware</p>
+              <h3 class="product-title">Light Forge RTX Build</h3>
+              <p class="product-desc">RTX 4070 Super, 32GB DDR5 and a 360mm AIO — assembled and stress-tested.</p>
+              <div class="product-foot">
+                <span class="price">5,499 <small>SAR</small></span>
+                <button class="btn btn-add" type="button" data-add-to-cart="Light Forge RTX Build">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-price="2499">
+            <div class="product-media">
+              <span class="badge badge-sale">Sale</span>
+              <img src="assets/img/steam-deck.jpg" alt="Steam Deck OLED handheld gaming PC" loading="lazy">
+            </div>
+            <div class="product-body">
+              <p class="product-cat">Handheld</p>
+              <h3 class="product-title">Steam Deck OLED 512GB</h3>
+              <p class="product-desc">HDR OLED screen, quiet cooling and your whole Steam library on the go.</p>
+              <div class="product-foot">
+                <span class="price">2,499 <small>SAR</small></span>
+                <button class="btn btn-add" type="button" data-add-to-cart="Steam Deck OLED 512GB">Add to cart</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COMPARISON TABLE ===================== -->
+    <section class="section" id="lineup" aria-labelledby="lineup-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Decide faster</p>
+            <h2 id="lineup-title">Console lineup at a glance</h2>
+          </div>
+          <p>Prices include VAT and every unit ships with an official Saudi warranty.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Table 1 — Light console comparison (updated weekly)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Console</th>
+                <th scope="col">Best for</th>
+                <th scope="col">Max output</th>
+                <th scope="col">Storage</th>
+                <th scope="col">Price</th>
+                <th scope="col">Stock</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">PlayStation 5 Pro</th>
+                <td>4K living-room play</td>
+                <td>4K / 120 Hz</td>
+                <td>2 TB SSD</td>
+                <td class="td-price">3,299 SAR</td>
+                <td><span class="status status-in">In stock</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Nintendo Switch 2</th>
+                <td>Family &amp; travel</td>
+                <td>4K docked</td>
+                <td>256 GB</td>
+                <td class="td-price">1,899 SAR</td>
+                <td><span class="status status-in">In stock</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Nintendo Switch OLED</th>
+                <td>Handheld on a budget</td>
+                <td>1080p docked</td>
+                <td>64 GB</td>
+                <td class="td-price">1,349 SAR</td>
+                <td><span class="status status-low">Low stock</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Steam Deck OLED</th>
+                <td>PC games on the go</td>
+                <td>1280×800 HDR</td>
+                <td>512 GB</td>
+                <td class="td-price">2,499 SAR</td>
+                <td><span class="status status-in">In stock</span></td>
+              </tr>
+              <tr>
+                <th scope="row">PlayStation 4 Slim</th>
+                <td>Cheapest entry point</td>
+                <td>1080p</td>
+                <td>1 TB</td>
+                <td class="td-price">999 SAR</td>
+                <td><span class="status status-low">Low stock</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HOW IT WORKS ===================== -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container split">
+        <article>
+          <p class="eyebrow">Our solution</p>
+          <h2 id="how-title">Three steps from confused to playing</h2>
+          <p class="lead">
+            Light replaces the research spiral with a short, structured path. Everything you need
+            to decide is on one page, and everything you need to buy is one click away.
+          </p>
+          <ol>
+            <li><strong>Pick your platform.</strong> Filter the catalog by console, PC or gear.</li>
+            <li><strong>Compare the specs.</strong> Read the comparison table and the “best for” line.</li>
+            <li><strong>Check out.</strong> Add to cart, create an account and track your 48-hour delivery.</li>
+          </ol>
+          <a class="btn btn-primary" href="signup.html">Create your account</a>
+        </article>
+
+        <aside class="card" style="border-color:rgba(139,92,246,.4)">
+          <p class="eyebrow">Weekly drop</p>
+          <h3>Gear bundle giveaway ends in</h3>
+          <div id="countdown" class="hero-meta" style="border-top:0;padding-top:.4rem">
+            <div><strong data-cd="days">00</strong><span>days</span></div>
+            <div><strong data-cd="hours">00</strong><span>hours</span></div>
+            <div><strong data-cd="minutes">00</strong><span>minutes</span></div>
+            <div><strong data-cd="seconds">00</strong><span>seconds</span></div>
+          </div>
+          <p style="margin-top:1rem;font-size:.86rem">
+            Sign up before Friday 20:00 and you are automatically entered.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Questions</p>
+            <h2 id="faq-title">Frequently asked</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>Do you ship outside Saudi Arabia?</h3>
+            <p>Right now we deliver inside KSA only. GCC shipping is planned for the next
+               semester — join the newsletter to hear about it first.</p>
+          </article>
+          <article class="card">
+            <h3>Is the warranty local?</h3>
+            <p>Yes. Every console and PC ships with a two-year warranty handled by the official
+               Saudi distributor, not a grey-market importer.</p>
+          </article>
+          <article class="card">
+            <h3>Can I return a console I opened?</h3>
+            <p>You have 14 days. Opened consoles are accepted as long as all accessories and the
+               original box are included.</p>
+          </article>
+          <article class="card">
+            <h3>Do you build custom PCs?</h3>
+            <p>We do. The Forge build is our recommended baseline, and the configurator lets you
+               swap the GPU, storage and cooling before ordering.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CTA + NEWSLETTER ===================== -->
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-band">
+          <div class="cta-grid">
+            <div>
+              <h2 id="cta-title">Get the drop list</h2>
+              <p>One email a week: new stock, price cuts and a short buying guide. No spam, unsubscribe anytime.</p>
+            </div>
+            <form class="newsletter" id="newsletterForm" novalidate>
+              <label class="visually-hidden" for="newsletterEmail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
+              <input class="input" id="newsletterEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+              <button class="btn btn-primary" type="submit">Subscribe</button>
+            </form>
+          </div>
+          <p class="form-msg" id="newsletterMsg" role="status" style="margin-bottom:0"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== MASTER FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Light — home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.4 1.5 4 13.9h6.2L9 22.5l9.4-12.4h-6.3l1.3-8.6Z" fill="#06080f"/></svg>
+          </span>
+          <span class="brand-text">LIGHT<span class="brand-dot">.</span></span>
+        </a>
+        <p>Consoles, custom PCs and pro gear for players in Saudi Arabia — with specs explained in plain English.</p>
+        <div class="socials">
+          <a href="https://github.com/ihtmp" aria-label="GitHub">GH</a>
+          <a href="#" aria-label="X (Twitter)">X</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Discord">DC</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="products.html#consoles">Consoles</a></li>
+          <li><a href="products.html#pc-hardware">PC hardware</a></li>
+          <li><a href="products.html#gear">Gear</a></li>
+          <li><a href="products.html#compare">Compare specs</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Project</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="login.html">Log in</a></li>
+          <li><a href="signup.html">Sign up</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:hello@lightstore.sa">hello@lightstore.sa</a></li>
+          <li><a href="tel:+966500000000">+966 50 000 0000</a></li>
+          <li>Jeddah, Saudi Arabia</li>
+          <li><a href="about.html#team">Course team</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Light Store — CPIS-358 course project.</p>
+      <!-- Internal linking: returns to the top of this page -->
+      <a class="to-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Cart drawer (opened from the cart button in the header) -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="cart-head">
+      <h2 id="cartTitle">Your cart</h2>
+      <button class="cart-close" id="cartClose" type="button" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-body">
+      <p class="cart-empty" id="cartEmpty">Your cart is empty. Add a console, a PC or some gear to get started.</p>
+      <ul class="cart-list" id="cartList"></ul>
+    </div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>Subtotal</span><strong id="cartSubtotal">0 SAR</strong></div>
+      <p class="cart-note">VAT included · delivery calculated at checkout.</p>
+      <button class="btn btn-primary btn-block" id="cartCheckout" type="button">Checkout</button>
+      <button class="btn btn-ghost btn-block" id="cartContinue" type="button">Continue shopping</button>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText">Added to cart</span>
+  </div>
+
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+
+  <!-- External script: shared behaviour for every page -->
+  <script src="js/main.js"></script>
+
+  <!-- Embedded script: page-specific behaviour (countdown + document year) -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* 1) Fill the copyright year */
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      /* 2) Weekly drop countdown — next Friday at 20:00 */
+      var target = new Date();
+      var day = target.getDay();                 // 0 = Sunday ... 5 = Friday
+      var add = (5 - day + 7) % 7;
+      target.setDate(target.getDate() + add);
+      target.setHours(20, 0, 0, 0);
+      if (target.getTime() <= Date.now()) target.setDate(target.getDate() + 7);
+
+      var fields = {
+        days: document.querySelector('[data-cd="days"]'),
+        hours: document.querySelector('[data-cd="hours"]'),
+        minutes: document.querySelector('[data-cd="minutes"]'),
+        seconds: document.querySelector('[data-cd="seconds"]')
+      };
+
+      function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+      function tick() {
+        var diff = Math.max(0, target.getTime() - Date.now());
+        var s = Math.floor(diff / 1000);
+        fields.days.textContent = pad(Math.floor(s / 86400));
+        fields.hours.textContent = pad(Math.floor((s % 86400) / 3600));
+        fields.minutes.textContent = pad(Math.floor((s % 3600) / 60));
+        fields.seconds.textContent = pad(s % 60);
+      }
+
+      if (fields.days) {
+        tick();
+        setInterval(tick, 1000);
+      }
+    })();
+  </script>
+</body>
+</html>
+
+
+

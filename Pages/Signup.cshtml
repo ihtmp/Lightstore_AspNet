@@ -1,0 +1,206 @@
+@page "/signup.html"
+@model LightStoreAspNet.Pages.SignupModel
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account | Light</title>
+  <meta name="description" content="Create a Light account to save your cart, track 48-hour delivery and get early access to weekly hardware drops.">
+  <meta name="author" content="Light Store">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@@400;500;600;700&family=Space+Grotesk:wght@@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Light — home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.4 1.5 4 13.9h6.2L9 22.5l9.4-12.4h-6.3l1.3-8.6Z" fill="#06080f"/></svg>
+        </span>
+        <span class="brand-text">LIGHT<span class="brand-dot">.</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="primaryNav" aria-label="Main menu">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li class="has-menu" id="shopMenu">
+            <a class="nav-link" href="products.html">Shop <span class="caret" aria-hidden="true">▾</span></a>
+            <ul class="dropdown">
+              <li><a href="products.html#consoles">Consoles</a></li>
+              <li><a href="products.html#pc-hardware">PC hardware</a></li>
+              <li><a href="products.html#gear">Gear &amp; accessories</a></li>
+              <li><a href="products.html#compare">Compare specs</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="about.html">About us</a></li>
+          <li><a class="nav-link" href="index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart" aria-haspopup="dialog" aria-controls="cartDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.3 11.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 7H6"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <a class="btn btn-ghost" href="login.html">Log in</a>
+        <a class="btn btn-primary" href="signup.html">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container auth-wrap">
+      <section class="auth-side" aria-labelledby="signup-title">
+        <p class="eyebrow">Join Light</p>
+        <h1 id="signup-title">Create your account in 30 seconds</h1>
+        <p>One account keeps your cart, tracks your delivery and unlocks member prices
+          on accessories.</p>
+
+        <!-- Requirement: project image + image map on every page -->
+        <figure class="map-card" style="padding:10px;margin:1.5rem 0 0">
+          <div class="map-card-media">
+            <img src="assets/img/banner.png" width="480" height="300"
+                 alt="Light store banner with a custom PC, Steam Deck and Nintendo Switch"
+                 usemap="#lightMap">
+            <map name="lightMap" id="lightMap">
+              <area shape="rect" coords="0,0,240,300" href="about.html" alt="Learn about Light">
+              <area shape="rect" coords="240,0,480,300" href="products.html" alt="Browse the Light catalog">
+            </map>
+          </div>
+          <figcaption><b>Click the left half</b> to read about the project.</figcaption>
+        </figure>
+
+        <ul>
+          <li><span class="tick" aria-hidden="true">✓</span> Free delivery over 500 SAR</li>
+          <li><span class="tick" aria-hidden="true">✓</span> 14-day returns, no questions asked</li>
+          <li><span class="tick" aria-hidden="true">✓</span> 2-year local warranty on every device</li>
+        </ul>
+      </section>
+
+      <section class="auth-card" aria-labelledby="form-title">
+        <h2 id="form-title">Sign up</h2>
+        <p>All fields are required unless marked optional.</p>
+
+        <form id="signupForm" method="post" novalidate>
+          @Html.AntiForgeryToken()
+          <div class="form-row">
+            <label for="fullName">Full name</label>
+            <input class="input" id="fullName" name="name" type="text" value="@Model.Name" placeholder="Your full name"
+                   autocomplete="name" required>
+            <span class="error-msg">Please enter your full name (at least 3 letters).</span>
+          </div>
+
+          <div class="form-row">
+            <label for="signupEmail">Email address</label>
+            <input class="input" id="signupEmail" name="email" type="email" value="@Model.Email" placeholder="you@@example.com"
+                   autocomplete="email" required>
+            <span class="error-msg">Enter a valid email address, e.g. name@@example.com.</span>
+          </div>
+
+          <div class="form-row">
+            <label for="phone">Mobile number <span class="label-hint">(Saudi format)</span></label>
+            <input class="input" id="phone" name="phone" type="tel" placeholder="05X XXX XXXX"
+                   autocomplete="tel" required>
+            <span class="error-msg">Use a Saudi number: 05XXXXXXXX or +9665XXXXXXXX.</span>
+          </div>
+
+          <div class="form-row">
+            <label for="city">City</label>
+            <select class="select" id="city" name="city" required>
+              <option value="">Choose your city…</option>
+              <option>Jeddah</option>
+              <option>Riyadh</option>
+              <option>Dammam</option>
+              <option>Makkah</option>
+              <option>Madinah</option>
+              <option>Other</option>
+            </select>
+            <span class="error-msg">Please select the city we should deliver to.</span>
+          </div>
+
+          <div class="form-row">
+            <label for="signupPassword">Password <span class="label-hint">(8+ characters, letters and numbers)</span></label>
+            <div class="field">
+              <input class="input" id="signupPassword" name="password" type="password" placeholder="••••••••"
+                     autocomplete="new-password" required minlength="8">
+              <button class="toggle-pass" type="button" data-toggle-password="signupPassword">Show</button>
+            </div>
+            <div class="strength" aria-hidden="true">
+              <div class="strength-bar"><span id="strengthBar"></span></div>
+              <small class="strength-label" id="strengthLabel">Password strength</small>
+            </div>
+            <span class="error-msg">Use at least 8 characters with one letter and one number.</span>
+          </div>
+
+          <div class="form-row">
+            <label for="confirmPassword">Confirm password</label>
+            <input class="input" id="confirmPassword" name="confirm" type="password" placeholder="••••••••"
+                   autocomplete="new-password" required>
+            <span class="error-msg">The two passwords do not match.</span>
+          </div>
+
+          <div class="check-row">
+            <input id="terms" name="terms" type="checkbox" required>
+            <label for="terms" style="margin:0;font-weight:400">
+              I agree to the <a href="#" onclick="return false;">terms of service</a> and the
+              <a href="#" onclick="return false;">privacy policy</a>.
+            </label>
+          </div>
+
+          <button class="btn btn-primary btn-block btn-lg" type="submit">Create account</button>
+          <p class="@Model.MsgClass" id="signupMsg" role="status">@(Model.ErrorMessage)</p>
+
+          <p class="auth-alt">Already have an account? <a href="login.html">Log in</a></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:0;padding-top:2rem">
+      <p>© <span id="year">2026</span> Light Store — CPIS-358 course project.</p>
+      <p><a href="index.html">Home</a> · <a href="products.html">Shop</a> · <a href="about.html">About us</a> · <a href="login.html">Log in</a></p>
+    </div>
+  </footer>
+
+  <!-- Cart drawer (opened from the cart button in the header) -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="cart-head">
+      <h2 id="cartTitle">Your cart</h2>
+      <button class="cart-close" id="cartClose" type="button" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-body">
+      <p class="cart-empty" id="cartEmpty">Your cart is empty. Add a console, a PC or some gear to get started.</p>
+      <ul class="cart-list" id="cartList"></ul>
+    </div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>Subtotal</span><strong id="cartSubtotal">0 SAR</strong></div>
+      <p class="cart-note">VAT included · delivery calculated at checkout.</p>
+      <button class="btn btn-primary btn-block" id="cartCheckout" type="button">Checkout</button>
+      <button class="btn btn-ghost btn-block" id="cartContinue" type="button">Continue shopping</button>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText">Added to cart</span>
+  </div>
+
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+
+

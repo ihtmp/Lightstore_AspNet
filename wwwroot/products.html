@@ -1,0 +1,453 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop | Light — Consoles, PCs &amp; Gear</title>
+  <meta name="description" content="Browse the full Light catalog: PlayStation, Nintendo Switch, Steam Deck, custom gaming PCs, monitors, keyboards and mice with Saudi warranty.">
+  <meta name="author" content="Light Store">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Light — home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.4 1.5 4 13.9h6.2L9 22.5l9.4-12.4h-6.3l1.3-8.6Z" fill="#06080f"/></svg>
+        </span>
+        <span class="brand-text">LIGHT<span class="brand-dot">.</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="primaryNav" aria-label="Main menu">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li class="has-menu" id="shopMenu">
+            <a class="nav-link is-active" href="products.html" aria-current="page">Shop <span class="caret" aria-hidden="true">▾</span></a>
+            <ul class="dropdown">
+              <li><a href="#consoles">Consoles</a></li>
+              <li><a href="#pc-hardware">PC hardware</a></li>
+              <li><a href="#gear">Gear &amp; accessories</a></li>
+              <li><a href="#compare">Compare specs</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="about.html">About us</a></li>
+          <li><a class="nav-link" href="index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart" aria-haspopup="dialog" aria-controls="cartDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.3 11.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 7H6"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <a class="btn btn-ghost" href="login.html">Log in</a>
+        <a class="btn btn-primary" href="signup.html">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>Shop</p>
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">The catalog</p>
+            <h1>Everything on the shelf, in one place</h1>
+            <p class="lead">
+              Nine hand-picked products, filtered by category and sortable by price. Every item is
+              in stock in our Jeddah warehouse unless the label says otherwise.
+            </p>
+          </div>
+
+          <!-- Requirement: a project image on every page, mapped to the About us page -->
+          <figure class="map-card">
+            <span class="float-badge">About us</span>
+            <div class="map-card-media">
+              <img src="assets/img/banner.png" width="480" height="300"
+                   alt="Light store banner with a custom PC, Steam Deck and Nintendo Switch"
+                   usemap="#lightMap">
+              <map name="lightMap" id="lightMap">
+                <area shape="rect" coords="0,0,240,300" href="about.html" alt="Learn about Light">
+                <area shape="rect" coords="240,0,480,300" href="#catalog" alt="Jump to the catalog">
+              </map>
+            </div>
+            <figcaption><b>Click the left half</b> to meet the team behind Light.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" id="catalog">
+      <div class="container">
+        <span class="anchor" id="consoles"></span>
+        <span class="anchor" id="pc-hardware"></span>
+        <span class="anchor" id="gear"></span>
+
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Filter products by category">
+            <button class="chip is-active" type="button" data-filter="all">All products</button>
+            <button class="chip" type="button" data-filter="console">Consoles</button>
+            <button class="chip" type="button" data-filter="pc">PC hardware</button>
+            <button class="chip" type="button" data-filter="gear">Gear</button>
+          </div>
+          <div class="toolbar-right">
+            <label class="visually-hidden" for="productSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search products</label>
+            <input class="input search-input" id="productSearch" type="search" placeholder="Search: switch, mouse, RTX…" autocomplete="off">
+            <label class="visually-hidden" for="sortSelect" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Sort products</label>
+            <select class="select" id="sortSelect">
+              <option value="default">Sort: featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name">Name: A → Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-line">
+          <p id="resultCount" aria-live="polite">Showing 9 of 9 products</p>
+          <p>Prices include VAT · 2-year local warranty</p>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <article class="product-card" data-category="console" data-name="PlayStation 5 Pro" data-price="3299">
+            <div class="product-media">
+              <span class="badge badge-new">New</span>
+              <img src="assets/img/ps5-pro.webp" alt="PlayStation 5 Pro console next to a DualSense controller" loading="lazy">
+            </div>
+            <div class="product-body">
+              <p class="product-cat">Console</p>
+              <h3 class="product-title">PlayStation 5 Pro</h3>
+              <p class="product-desc">8K-ready GPU, 2TB SSD and 4K/120 for the biggest exclusives.</p>
+              <div class="product-foot">
+                <span class="price">3,299 <small>SAR</small></span>
+                <button class="btn btn-add" type="button" data-add-to-cart="PlayStation 5 Pro">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="console" data-name="Nintendo Switch 2" data-price="1899">
+            <div class="product-media">
+              <span class="badge badge-hot">Hot</span>
+              <img src="assets/img/switch-2.jpg" alt="Nintendo Switch 2 with Joy-Con 2 controllers" loading="lazy">
+            </div>
+            <div class="product-body">
+              <p class="product-cat">Console</p>
+              <h3 class="product-title">Nintendo Switch 2</h3>
+              <p class="product-desc">Play at 1080p handheld and 4K when docked to your TV.</p>
+              <div class="product-foot">
+                <span class="price">1,899 <small>SAR</small></span>
+                <button class="btn btn-add" type="button" data-add-to-cart="Nintendo Switch 2">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="console" data-name="Nintendo Switch OLED" data-price="1349">
+            <div class="product-media">
+              <img src="assets/img/switch-oled.jpg" alt="Nintendo Switch OLED with neon blue and red Joy-Con" loading="lazy">
+            </div>
+            <div class="product-body">
+              <p class="product-cat">Console</p>
+              <h3 class="product-title">Nintendo Switch OLED</h3>
+              <p class="product-desc">The best screen Nintendo ever shipped, with a wide kickstand.</p>
+              <div class="product-foot">
+                <span class="price">1,349 <small>SAR</small></span>
+                <button class="btn btn-add" type="button" data-add-to-cart="Nintendo Switch OLED">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="console" data-name="Steam Deck OLED 512GB" data-price="2499">
+            <div class="product-media">
+              <span class="badge badge-sale">Sale</span>
+              <img src="assets/img/steam-deck.jpg" alt="Steam Deck OLED handheld gaming PC running a game library" loading="lazy">
+            </div>
+            <div class="product-body">
+              <p class="product-cat">Handheld</p>
+              <h3 class="product-title">Steam Deck OLED 512GB</h3>
+              <p class="product-desc">Your Steam library in a 7.4-inch HDR OLED handheld.</p>
+              <div class="product-foot">
+                <span class="price">2,499 <small>SAR</small></span>
+                <button class="btn btn-add" type="button" data-add-to-cart="Steam Deck OLED 512GB">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="console" data-name="PlayStation 4 Slim 1TB" data-price="999">
+            <div class="product-media">
+              <span class="badge badge-sale">Sale</span>
+              <img src="assets/img/ps4-slim.jpg" alt="PlayStation 4 Slim console with a DualShock 4 controller" loading="lazy">
+            </div>
+            <div class="product-body">
+              <p class="product-cat">Console</p>
+              <h3 class="product-title">PlayStation 4 Slim 1TB</h3>
+              <p class="product-desc">The cheapest way into the PlayStation library — perfect as a second console.</p>
+              <div class="product-foot">
+                <span class="price">999 <small>SAR</small></span>
+                <button class="btn btn-add" type="button" data-add-to-cart="PlayStation 4 Slim 1TB">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="pc" data-name="Light Forge RTX Build" data-price="5499">
+            <div class="product-media">
+              <span class="badge">Custom</span>
+              <img src="assets/img/gaming-pc.jpg" alt="Light Forge gaming PC with purple RGB lighting" loading="lazy">
+            </div>
+            <div class="product-body">
+              <p class="product-cat">PC hardware</p>
+              <h3 class="product-title">Light Forge RTX Build</h3>
+              <p class="product-desc">RTX 4070 Super, Ryzen 7, 32GB DDR5 and a 360mm AIO loop.</p>
+              <div class="product-foot">
+                <span class="price">5,499 <small>SAR</small></span>
+                <button class="btn btn-add" type="button" data-add-to-cart="Light Forge RTX Build">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="gear" data-name="Light 27-inch QHD Monitor" data-price="1199">
+            <div class="product-media">
+              <img src="assets/img/monitor.jpg" alt="27-inch QHD gaming monitor showing a blue abstract wallpaper" loading="lazy">
+            </div>
+            <div class="product-body">
+              <p class="product-cat">Gear</p>
+              <h3 class="product-title">Light 27″ QHD Monitor</h3>
+              <p class="product-desc">165Hz, 1ms and 95% DCI-P3 — the sweet spot for desk gaming.</p>
+              <div class="product-foot">
+                <span class="price">1,199 <small>SAR</small></span>
+                <button class="btn btn-add" type="button" data-add-to-cart="Light 27-inch QHD Monitor">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="gear" data-name="Light TKL Mechanical Keyboard" data-price="349">
+            <div class="product-media">
+              <img src="assets/img/keyboard.jpg" alt="Tenkeyless mechanical keyboard with blue backlight" loading="lazy">
+            </div>
+            <div class="product-body">
+              <p class="product-cat">Gear</p>
+              <h3 class="product-title">Light TKL Keyboard</h3>
+              <p class="product-desc">Hot-swappable switches, aluminium plate and per-key RGB.</p>
+              <div class="product-foot">
+                <span class="price">349 <small>SAR</small></span>
+                <button class="btn btn-add" type="button" data-add-to-cart="Light TKL Keyboard">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="gear" data-name="Pro Wireless Gaming Mouse" data-price="429">
+            <div class="product-media">
+              <span class="badge badge-hot">Hot</span>
+              <img src="assets/img/gaming-mouse.jpg" alt="Logitech G Pro X Superlight wireless gaming mouse" loading="lazy">
+            </div>
+            <div class="product-body">
+              <p class="product-cat">Gear</p>
+              <h3 class="product-title">Pro Wireless Mouse</h3>
+              <p class="product-desc">60g shell, 32K sensor and 95 hours of battery per charge.</p>
+              <div class="product-foot">
+                <span class="price">429 <small>SAR</small></span>
+                <button class="btn btn-add" type="button" data-add-to-cart="Pro Wireless Mouse">Add to cart</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="empty-state" id="emptyState">
+          No products match this search. Try “console”, “switch”, “PC” or clear the filters.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== COMPARE TABLE ===================== -->
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Specs</p>
+            <h2>Side-by-side comparison</h2>
+          </div>
+          <p>Hover a row to highlight it. All figures are manufacturer ratings, not marketing.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Table 2 — Console and PC comparison</caption>
+            <thead>
+              <tr>
+                <th scope="col">Device</th>
+                <th scope="col">Storage</th>
+                <th scope="col">Max output</th>
+                <th scope="col">Ray tracing</th>
+                <th scope="col">Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">PlayStation 5 Pro</th>
+                <td>2 TB SSD</td>
+                <td>4K / 120 Hz</td>
+                <td>Yes</td>
+                <td class="td-price">3,299 SAR</td>
+              </tr>
+              <tr>
+                <th scope="row">Nintendo Switch 2</th>
+                <td>256 GB</td>
+                <td>4K docked</td>
+                <td>No</td>
+                <td class="td-price">1,899 SAR</td>
+              </tr>
+              <tr>
+                <th scope="row">Steam Deck OLED</th>
+                <td>512 GB</td>
+                <td>1280×800 HDR</td>
+                <td>Limited</td>
+                <td class="td-price">2,499 SAR</td>
+              </tr>
+              <tr>
+                <th scope="row">Light Forge RTX</th>
+                <td>2 TB NVMe</td>
+                <td>4K / 144 Hz</td>
+                <td>Yes (DLSS 3)</td>
+                <td class="td-price">5,499 SAR</td>
+              </tr>
+              <tr>
+                <th scope="row">PlayStation 4 Slim</th>
+                <td>1 TB HDD</td>
+                <td>1080p / 60 Hz</td>
+                <td>No</td>
+                <td class="td-price">999 SAR</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FULL PRICE LIST ===================== -->
+    <section class="section-tight" aria-labelledby="pricelist-title">
+      <div class="container">
+        <h2 id="pricelist-title">Full price list</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Table 3 — Complete Light catalog (VAT included)</caption>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Product</th>
+                <th scope="col">Category</th>
+                <th scope="col">Price</th>
+                <th scope="col">Availability</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><th scope="row">PlayStation 5 Pro</th><td>Console</td><td class="td-price">3,299 SAR</td><td><span class="status status-in">In stock</span></td></tr>
+              <tr><td>2</td><th scope="row">Nintendo Switch 2</th><td>Console</td><td class="td-price">1,899 SAR</td><td><span class="status status-in">In stock</span></td></tr>
+              <tr><td>3</td><th scope="row">Nintendo Switch OLED</th><td>Console</td><td class="td-price">1,349 SAR</td><td><span class="status status-low">Low stock</span></td></tr>
+              <tr><td>4</td><th scope="row">Steam Deck OLED 512GB</th><td>Handheld</td><td class="td-price">2,499 SAR</td><td><span class="status status-in">In stock</span></td></tr>
+              <tr><td>5</td><th scope="row">PlayStation 4 Slim 1TB</th><td>Console</td><td class="td-price">999 SAR</td><td><span class="status status-low">Low stock</span></td></tr>
+              <tr><td>6</td><th scope="row">Light Forge RTX Build</th><td>PC hardware</td><td class="td-price">5,499 SAR</td><td><span class="status status-in">Built to order</span></td></tr>
+              <tr><td>7</td><th scope="row">Light 27″ QHD Monitor</th><td>Gear</td><td class="td-price">1,199 SAR</td><td><span class="status status-in">In stock</span></td></tr>
+              <tr><td>8</td><th scope="row">Light TKL Keyboard</th><td>Gear</td><td class="td-price">349 SAR</td><td><span class="status status-in">In stock</span></td></tr>
+              <tr><td>9</td><th scope="row">Pro Wireless Mouse</th><td>Gear</td><td class="td-price">429 SAR</td><td><span class="status status-in">In stock</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Light — home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.4 1.5 4 13.9h6.2L9 22.5l9.4-12.4h-6.3l1.3-8.6Z" fill="#06080f"/></svg>
+          </span>
+          <span class="brand-text">LIGHT<span class="brand-dot">.</span></span>
+        </a>
+        <p>Consoles, custom PCs and pro gear for players in Saudi Arabia — with specs explained in plain English.</p>
+        <div class="socials">
+          <a href="https://github.com/ihtmp" aria-label="GitHub">GH</a>
+          <a href="#" aria-label="X (Twitter)">X</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Discord">DC</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="#consoles">Consoles</a></li>
+          <li><a href="#pc-hardware">PC hardware</a></li>
+          <li><a href="#gear">Gear</a></li>
+          <li><a href="#compare">Compare specs</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Project</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="login.html">Log in</a></li>
+          <li><a href="signup.html">Sign up</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:hello@lightstore.sa">hello@lightstore.sa</a></li>
+          <li><a href="tel:+966500000000">+966 50 000 0000</a></li>
+          <li>Jeddah, Saudi Arabia</li>
+          <li><a href="about.html#team">Course team</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Light Store — CPIS-358 course project.</p>
+      <a class="to-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Cart drawer (opened from the cart button in the header) -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="cart-head">
+      <h2 id="cartTitle">Your cart</h2>
+      <button class="cart-close" id="cartClose" type="button" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-body">
+      <p class="cart-empty" id="cartEmpty">Your cart is empty. Add a console, a PC or some gear to get started.</p>
+      <ul class="cart-list" id="cartList"></ul>
+    </div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>Subtotal</span><strong id="cartSubtotal">0 SAR</strong></div>
+      <p class="cart-note">VAT included · delivery calculated at checkout.</p>
+      <button class="btn btn-primary btn-block" id="cartCheckout" type="button">Checkout</button>
+      <button class="btn btn-ghost btn-block" id="cartContinue" type="button">Continue shopping</button>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText">Added to cart</span>
+  </div>
+
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+

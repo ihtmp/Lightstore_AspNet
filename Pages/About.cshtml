@@ -1,0 +1,426 @@
+@page "/about.html"
+@model LightStoreAspNet.Pages.AboutModel
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About us | Light — Who we are</title>
+  <meta name="description" content="Light is a CPIS-358 course project: a gaming store concept built to make console and PC buying simple. Meet the team, our mission and how the project was built.">
+  <meta name="author" content="Light Store">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@@400;500;600;700&family=Space+Grotesk:wght@@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Internal style sheet: page-specific components (timeline + stats) -->
+  <style>
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 2rem 0 0;
+    }
+    .stats div {
+      padding: 1.1rem 1.2rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: linear-gradient(160deg, rgba(34, 211, 238, 0.1), rgba(139, 92, 246, 0.06));
+      box-shadow: 0 14px 30px -24px rgba(0, 0, 0, 0.9);
+    }
+    .stats strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .stats span { font-size: 0.78rem; color: var(--muted); }
+
+    .timeline {
+      position: relative;
+      list-style: none;
+      margin: 1.5rem 0 0;
+      padding: 0 0 0 1.9rem;
+      border-left: 1px solid rgba(34, 211, 238, 0.35);
+    }
+    .timeline li { position: relative; margin-bottom: 1.6rem; }
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -2.32rem;
+      top: 0.45rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #22d3ee;
+      box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.16);
+    }
+    .timeline h3 { font-size: 1rem; margin-bottom: 0.2rem; }
+    .timeline time {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8b5cf6;
+      margin-bottom: 0.3rem;
+    }
+    .timeline p { font-size: 0.9rem; margin-bottom: 0; }
+
+    .team-avatar {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin-right: 0.55rem;
+      vertical-align: middle;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22d3ee, #8b5cf6);
+      color: #06080f;
+      font-weight: 800;
+      font-size: 0.8rem;
+    }
+
+    @@media (max-width: 720px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Light — home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.4 1.5 4 13.9h6.2L9 22.5l9.4-12.4h-6.3l1.3-8.6Z" fill="#06080f"/></svg>
+        </span>
+        <span class="brand-text">LIGHT<span class="brand-dot">.</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="primaryNav" aria-label="Main menu">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li class="has-menu" id="shopMenu">
+            <a class="nav-link" href="products.html">Shop <span class="caret" aria-hidden="true">▾</span></a>
+            <ul class="dropdown">
+              <li><a href="products.html#consoles">Consoles</a></li>
+              <li><a href="products.html#pc-hardware">PC hardware</a></li>
+              <li><a href="products.html#gear">Gear &amp; accessories</a></li>
+              <li><a href="products.html#compare">Compare specs</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link is-active" href="about.html" aria-current="page">About us</a></li>
+          <li><a class="nav-link" href="index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart" aria-haspopup="dialog" aria-controls="cartDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.3 11.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 7H6"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <a class="btn btn-ghost" href="login.html">Log in</a>
+        <a class="btn btn-primary" href="signup.html">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>About us</p>
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Who we are</p>
+            <h1>A store built by a player who was tired of guessing</h1>
+            <p class="lead">
+              Light started as a CPIS-358 project after one too many nights comparing console
+              threads. The idea is simple: put every spec that matters on one screen and explain
+              it without jargon.
+            </p>
+          </div>
+
+          <!-- Requirement: project image with an image map on every page -->
+          <figure class="map-card">
+            <span class="float-badge">Meet the team</span>
+            <div class="map-card-media">
+              <img src="assets/img/banner.png" width="480" height="300"
+                   alt="Light store banner with a custom PC, Steam Deck and Nintendo Switch"
+                   usemap="#lightMap">
+              <map name="lightMap" id="lightMap">
+                <area shape="rect" coords="0,0,160,300" href="about.html" alt="Open the About us page">
+                <area shape="rect" coords="160,0,320,300" href="#team" alt="Jump to the Light course team">
+                <area shape="rect" coords="320,0,480,300" href="products.html" alt="Browse the Light catalog">
+              </map>
+            </div>
+            <figcaption><b>Click the left third</b> for About us, the middle for the team, or the right for the shop.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <article>
+          <p class="eyebrow">Our story</p>
+          <h2>From a class brief to a working storefront</h2>
+          <p>
+            Shopping for a console in Saudi Arabia usually means juggling a marketplace listing, a
+            YouTube benchmark and a Reddit thread — in three different tabs — before you even know
+            whether the device carries a local warranty.
+          </p>
+          <p>
+            Light answers the three questions players actually ask: <strong>which device suits my
+            room</strong>, <strong>what does it cost after VAT</strong> and <strong>who fixes it if it
+            breaks</strong>. We picked nine products, wrote the trade-offs honestly, and built a
+            catalog you can filter in two taps.
+          </p>
+          <p>
+            The site is a static front-end built with HTML5, an external style sheet and vanilla
+            JavaScript for the interactive parts (filtering, cart state and form validation) — which
+            is exactly what the CPIS-358 brief asked us to demonstrate.
+          </p>
+
+          <div class="stats">
+            <div><strong>9</strong><span>products curated</span></div>
+            <div><strong>5</strong><span>HTML pages</span></div>
+            <div><strong>1</strong><span>shared master layout</span></div>
+            <div><strong>0</strong><span>third-party frameworks</span></div>
+          </div>
+        </article>
+
+        <div class="grid" style="gap:1.2rem">
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">◎</div>
+            <h3>Our mission</h3>
+            <p>Make hardware decisions take two minutes instead of two evenings — with specs written
+               for humans, not spec sheets.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">◈</div>
+            <h3>Our vision</h3>
+            <p>Become the first local store where the price, the warranty and the real-world
+               performance all appear in the same place.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">✦</div>
+            <h3>Our values</h3>
+            <p>No grey imports, no fake discounts, no review copy that hides the trade-offs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="timeline-title">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Roadmap</p>
+          <h2 id="timeline-title">How the project was built</h2>
+          <p>The site shipped in four short iterations, each one reviewed against the assignment rubric.</p>
+        </div>
+        <ol class="timeline">
+          <li>
+            <time datetime="2026-09-20">Week 1 — Research</time>
+            <h3>Problem definition</h3>
+            <p>Interviews with five players about how they chose their last console.</p>
+          </li>
+          <li>
+            <time datetime="2026-10-05">Week 2 — Structure</time>
+            <h3>Sitemap and wireframes</h3>
+            <p>Five pages, one master layout, and a catalog that scales without a CMS.</p>
+          </li>
+          <li>
+            <time datetime="2026-10-19">Week 3 — Build</time>
+            <h3>HTML, CSS and JavaScript</h3>
+            <p>Semantic markup, a single external style sheet, and vanilla JS for the catalog.</p>
+          </li>
+          <li>
+            <time datetime="2026-11-02">Week 4 — Ship</time>
+            <h3>GitHub Pages and QA</h3>
+            <p>Responsive checks from 360px to 1440px, keyboard-only navigation and form validation.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="team" aria-labelledby="team-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The team</p>
+            <h2 id="team-title">Course project team</h2>
+          </div>
+          <p>CPIS-358 — Internet Applications &amp; Web Programming, Section IS3.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Table 4 — Project team and responsibilities</caption>
+            <thead>
+              <tr>
+                <th scope="col">Member</th>
+                <th scope="col">Student ID</th>
+                <th scope="col">Role</th>
+                <th scope="col">Contribution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">
+                  <span class="team-avatar" aria-hidden="true">AA</span>
+                  Ayman Ibrahim Alhindi
+                </th>
+                <td>2339267</td>
+                <td>Front-end developer</td>
+                <td>HTML structure, CSS design system, JavaScript behaviour, GitHub Pages deployment</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span class="team-avatar" aria-hidden="true">LT</span>
+                  Light Team
+                </th>
+                <td>—</td>
+                <td>Content &amp; QA</td>
+                <td>Product research, comparison copy, cross-browser testing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="contact-title">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Say hello</p>
+          <h2 id="contact-title">Questions about an order?</h2>
+          <p class="lead">Send us a message and the team replies within one business day.</p>
+          <ul>
+            <li>Email: <a href="mailto:hello@@lightstore.sa">hello@@lightstore.sa</a></li>
+            <li>Phone: <a href="tel:+966500000000">+966 50 000 0000</a></li>
+            <li>Studio: Jeddah, Saudi Arabia</li>
+            <li>Support hours: Sunday–Thursday, 9:00–18:00</li>
+          </ul>
+        </div>
+
+        <form class="auth-card" id="contactForm" method="post" novalidate>
+          @Html.AntiForgeryToken()
+          <h3 style="margin-bottom:1.2rem">Contact form</h3>
+
+          <div class="form-row">
+            <label for="contactName">Full name</label>
+            <input class="input" id="contactName" name="name" type="text" value="@Model.Name" placeholder="Your full name" autocomplete="name" required>
+            <span class="error-msg">Please enter your name (at least 3 letters).</span>
+          </div>
+
+          <div class="form-row">
+            <label for="contactEmail">Email</label>
+            <input class="input" id="contactEmail" name="email" type="email" value="@Model.Email" placeholder="you@@example.com" autocomplete="email" required>
+            <span class="error-msg">Please enter a valid email address.</span>
+          </div>
+
+          <div class="form-row">
+            <label for="contactMessage">Message</label>
+            <textarea class="textarea" id="contactMessage" name="message" rows="4" placeholder="Tell us what you need…" required>@Model.ContactBody</textarea>
+            <span class="error-msg">Your message should be at least 10 characters.</span>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit">Send message</button>
+          <p class="@Model.MsgClass" id="contactMsg" role="status">@(Model.SuccessMessage ?? Model.ErrorMessage)</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Light — home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.4 1.5 4 13.9h6.2L9 22.5l9.4-12.4h-6.3l1.3-8.6Z" fill="#06080f"/></svg>
+          </span>
+          <span class="brand-text">LIGHT<span class="brand-dot">.</span></span>
+        </a>
+        <p>Consoles, custom PCs and pro gear for players in Saudi Arabia — with specs explained in plain English.</p>
+        <div class="socials">
+          <a href="https://github.com/ihtmp" aria-label="GitHub">GH</a>
+          <a href="#" aria-label="X (Twitter)">X</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Discord">DC</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="products.html#consoles">Consoles</a></li>
+          <li><a href="products.html#pc-hardware">PC hardware</a></li>
+          <li><a href="products.html#gear">Gear</a></li>
+          <li><a href="products.html#compare">Compare specs</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Project</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="login.html">Log in</a></li>
+          <li><a href="signup.html">Sign up</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:hello@@lightstore.sa">hello@@lightstore.sa</a></li>
+          <li><a href="tel:+966500000000">+966 50 000 0000</a></li>
+          <li>Jeddah, Saudi Arabia</li>
+          <li><a href="about.html#team">Course team</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Light Store — CPIS-358 course project.</p>
+      <a class="to-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Cart drawer (opened from the cart button in the header) -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="cart-head">
+      <h2 id="cartTitle">Your cart</h2>
+      <button class="cart-close" id="cartClose" type="button" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-body">
+      <p class="cart-empty" id="cartEmpty">Your cart is empty. Add a console, a PC or some gear to get started.</p>
+      <ul class="cart-list" id="cartList"></ul>
+    </div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>Subtotal</span><strong id="cartSubtotal">0 SAR</strong></div>
+      <p class="cart-note">VAT included · delivery calculated at checkout.</p>
+      <button class="btn btn-primary btn-block" id="cartCheckout" type="button">Checkout</button>
+      <button class="btn btn-ghost btn-block" id="cartContinue" type="button">Continue shopping</button>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText">Added to cart</span>
+  </div>
+
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+
+

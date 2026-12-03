@@ -1,0 +1,148 @@
+@page "/account"
+@model LightStoreAspNet.Pages.AccountModel
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My account | Light</title>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="/index.html" aria-label="Light — home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.4 1.5 4 13.9h6.2L9 22.5l9.4-12.4h-6.3l1.3-8.6Z" fill="#06080f"/></svg>
+        </span>
+        <span class="brand-text">LIGHT<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="nav" id="primaryNav" aria-label="Main menu">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="/index.html">Home</a></li>
+          <li><a class="nav-link" href="/products.html">Shop</a></li>
+          <li><a class="nav-link" href="/about.html">About us</a></li>
+          <li><a class="nav-link" href="/admin/products">Admin</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="/login.html">Log in</a>
+        <a class="btn btn-primary" href="/signup.html">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">ASP.NET Core · Cookies &amp; Sessions</p>
+        <h1>My account</h1>
+        <p class="lead">This page is rendered by ASP.NET. It shows the live <strong>session</strong> data and the
+          <strong>cookies</strong> your browser is sending back to the server.</p>
+
+        @if (Model.JustSignedUp)
+        {
+          <p class="form-msg is-success" style="display:block">Account created and saved in the SQLite database. Welcome, @Model.UserName!</p>
+        }
+
+        <div class="grid grid-4" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.6rem 0">
+          <div class="card">
+            <p class="eyebrow">Status</p>
+            @if (Model.LoggedIn)
+            {
+              <h3>Signed in</h3>
+              <p><strong>@Model.UserName</strong><br><span style="color:#9fb0c7">@Model.UserEmail</span></p>
+            }
+            else
+            {
+              <h3>Guest</h3>
+              <p>You are not signed in. <a href="/login.html">Log in</a> to start a session.</p>
+            }
+          </div>
+          <div class="card">
+            <p class="eyebrow">Session</p>
+            <h3>@Model.Visits page views</h3>
+            <p style="word-break:break-all;font-size:0.78rem;color:#9fb0c7">ID: @Model.SessionId</p>
+          </div>
+          <div class="card">
+            <p class="eyebrow">Database (SQLite)</p>
+            <h3>@Model.ProductCount products</h3>
+            <p>@Model.UserCount users · @Model.MessageCount messages</p>
+          </div>
+          <div class="card">
+            <p class="eyebrow">Theme cookie</p>
+            <h3>@Model.Theme</h3>
+            <form method="post" asp-page-handler="Theme">
+              <input type="hidden" name="theme" value="@(Model.Theme == "dark" ? "light" : "dark")">
+              <button class="btn btn-ghost btn-sm" type="submit">Switch to @(Model.Theme == "dark" ? "light" : "dark")</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.4rem">
+          <section class="auth-card" aria-labelledby="cookies-title">
+            <h2 id="cookies-title" style="font-size:1.15rem">Cookies received by the server</h2>
+            <p style="font-size:0.86rem;color:#9fb0c7">
+              Last visit cookie: <strong>@(Model.LastVisitCookie ?? "—")</strong><br>
+              Remember-me cookie: <strong>@(Model.RememberedCookie ?? "—")</strong>
+            </p>
+            @if (Model.Cookies.Count == 0)
+            {
+              <p>No cookies yet — log in with “Keep me signed in” or switch the theme.</p>
+            }
+            else
+            {
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Cookie</th><th>Value</th></tr></thead>
+                  <tbody>
+                    @foreach (var c in Model.Cookies)
+                    {
+                      <tr><td>@c.Name</td><td style="word-break:break-all">@c.Value</td></tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            }
+          </section>
+
+          <section class="auth-card" aria-labelledby="session-title">
+            <h2 id="session-title" style="font-size:1.15rem">Session values</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Key</th><th>Value</th></tr></thead>
+                <tbody>
+                  <tr><td>UserId</td><td>@(Model.LoggedIn ? "set" : "—")</td></tr>
+                  <tr><td>UserName</td><td>@(Model.UserName ?? "—")</td></tr>
+                  <tr><td>UserEmail</td><td>@(Model.UserEmail ?? "—")</td></tr>
+                  <tr><td>Visits</td><td>@Model.Visits</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1.2rem">
+              <a class="btn btn-primary" href="/admin/products">Open admin (CRUD)</a>
+              @if (Model.LoggedIn)
+              {
+                <form method="post" asp-page-handler="Logout">
+                  <button class="btn btn-ghost" type="submit">Log out &amp; clear session</button>
+                </form>
+              }
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:0;padding-top:2rem">
+      <p>© 2026 Light Store — CPIS-358 course project.</p>
+      <p><a href="/index.html">Home</a> · <a href="/products.html">Shop</a> · <a href="/about.html">About us</a> · <a href="/admin/products">Admin</a></p>
+    </div>
+  </footer>
+</body>
+</html>
